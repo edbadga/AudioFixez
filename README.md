@@ -1,12 +1,23 @@
 # AudioFixez
 
-Aplicación de escritorio para **Windows** que detecta canales de audio de una aplicación cuyo nivel quedó reducido y los restaura al 100 %. Por ejemplo, si el canal izquierdo o derecho de una sesión quedó al 12 %, AudioFixez lo muestra y permite repararlo.
+AudioFixez is a **Windows audio channel repair** utility. It finds application audio sessions whose left, right, or other channel levels have been reduced and restores the selected application's channel levels to 100%.
 
-La reparación actúa sobre los niveles de canal de las sesiones de la aplicación seleccionada. No amplifica el audio, ni cambia el volumen principal, el estado de silencio o el dispositivo de salida. Si el problema está en los altavoces, el controlador o el balance general de Windows, esta reparación puede no resolverlo.
+This can happen in browsers too. If **Microsoft Edge sounds quiet even though its main volume is 100%**, check its individual channel levels. The same type of Windows session problem can affect Google Chrome, Mozilla Firefox, and other apps. AudioFixez repairs reduced session channel levels; it does not amplify sound or fix every possible cause of low browser volume.
 
-## Ejecutar en Windows
+## Microsoft Edge demo
 
-Requiere Node.js, Rust con el toolchain MSVC, Visual Studio C++ Build Tools, Windows SDK y WebView2. En PowerShell:
+[Watch the 6-second repair demo](assets/demo.mp4). Edge starts with both channels at **12.6%** while the master volume is **100%**. After **Repair channels**, both channels read **100%**.
+
+## What it repairs
+
+- Reduced per-channel volume in a Windows application audio session, including left/right imbalance.
+- Sessions belonging to the selected application, after you confirm the repair.
+
+It does **not** change the application's master volume, mute state, output device, Windows system balance, audio driver, or speaker hardware. Intentional channel balance settings in the selected app's sessions will be reset.
+
+## Run on Windows
+
+Requirements: Node.js, Rust with the MSVC toolchain, Visual Studio C++ Build Tools, Windows SDK, and WebView2. In PowerShell:
 
 ```powershell
 git clone https://github.com/edbadga/AudioFixez.git
@@ -15,23 +26,23 @@ npm install
 npm run dev
 ```
 
-`npm run portable` genera el ejecutable sin instalador. `npm run build` genera el instalador NSIS.
+`npm run portable` builds an executable without an installer. `npm run build` builds the NSIS installer. No prebuilt executable has been published yet.
 
-## Uso
+## Use
 
-1. Reproduce audio en la aplicación que quieres revisar y pulsa **Scan**.
-2. Selecciona la aplicación. Verás el nivel más bajo de cada canal entre sus sesiones visibles.
-3. Si hay canales reducidos, baja el volumen de los altavoces y pulsa **Repair channels**. Confirma la acción. Se restablecerán también los ajustes intencionales de balance de esas sesiones.
-4. Vuelve a escanear para comprobar el resultado. La app avisa si alguna sesión no se pudo leer.
+1. Play audio in the affected app or browser, then click **Scan**.
+2. Select the app. AudioFixez shows the lowest channel levels across its visible sessions.
+3. If it finds reduced channels, lower your speaker volume and click **Repair channels**. Confirm the action.
+4. Scan again to verify the channel levels. The app reports sessions it could not read.
 
-## Código
+## Source
 
-- `src-tauri/src/main.rs`: escaneo de sesiones y reparación de canales en Windows.
-- `src-tauri/src/icon.cpp`: extracción de iconos de aplicaciones.
-- `ui/`: interfaz compacta con tema claro y oscuro del sistema.
+- `src-tauri/src/main.rs`: Windows audio session scanning and channel repair.
+- `src-tauri/src/icon.cpp`: application icon extraction.
+- `ui/`: compact interface with system light and dark themes.
 
-Si una versión anterior de AudioFixez cambió el dispositivo de salida de una aplicación, restáuralo en el Mezclador de volumen de Windows antes de usar esta versión. Esta versión no utiliza el antiguo registro `route-recovery.json`.
+If an older AudioFixez build changed an application's output device, restore its original output in Windows Volume Mixer. This version does not use the old `route-recovery.json` record.
 
-Autor: https://github.com/edbadga
+Author: https://github.com/edbadga
 
-Donaciones: https://www.paypal.com/donate/?hosted_button_id=TJ6QT65ZCJKGS
+Support: https://www.paypal.com/donate/?hosted_button_id=TJ6QT65ZCJKGS
