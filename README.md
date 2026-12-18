@@ -6,7 +6,9 @@ This can happen in browsers too. If **Microsoft Edge sounds quiet even though it
 
 ## Microsoft Edge demo
 
-[Watch the 6-second repair demo](assets/demo.mp4). Edge starts with both channels at **12.6%** while the master volume is **100%**. After **Repair channels**, both channels read **100%**.
+<img src="assets/demo.gif" alt="AudioFixez restoring Microsoft Edge audio channels from 12.6% to 100%" width="360">
+
+Edge starts with both channels at **12.6%** while the master volume is **100%**. After **Repair channels**, both channels read **100%**.
 
 ## What it repairs
 
