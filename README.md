@@ -28,7 +28,7 @@ npm install
 npm run dev
 ```
 
-`npm run portable` builds an executable without an installer. `npm run build` builds the NSIS installer. No prebuilt executable has been published yet.
+`npm run portable` builds an executable without an installer. `npm run build` builds the NSIS installer. Download the Windows x64 installer from [Releases](https://github.com/edbadga/AudioFixez/releases/latest).
 
 ## Use
 
