@@ -9,7 +9,8 @@ La reparación actúa sobre los niveles de canal de las sesiones de la aplicaci�
 Requiere Node.js, Rust con el toolchain MSVC, Visual Studio C++ Build Tools, Windows SDK y WebView2. En PowerShell:
 
 ```powershell
-cd D:\Projects\vPlus\audio
+git clone https://github.com/edbadga/AudioFixez.git
+cd AudioFixez
 npm install
 npm run dev
 ```
